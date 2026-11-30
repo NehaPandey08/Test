@@ -4,7 +4,8 @@
 You will produce a **feature definition** that an existing story-writing agent will use to create user stories. To do that you need to:
 1. Understand exactly what observability work already exists in the code: what works, what's partial, what's broken.
 2. Understand the senior principal engineer's guidance.
-3. Compare the two and define a feature that closes the gap.
+3. Work out which concrete metrics, traces, logs, and alerts the guidance calls for in our code, and which of them already exist.
+4. Define a feature that closes the gap.
 
 **The story agent will not read the code or the guidance document.** The feature must be self-contained: include every fact, reference, file path, and constraint the story agent needs.
 
@@ -17,7 +18,7 @@ Confirm that you can read the guidance document and access the repos and branche
 - **Senior principal engineer's guidance:** `docs/input/<file>` (TODO: path). If it's a .docx, convert it to Markdown first (e.g. with `pandoc`) and check that tables and diagram text survived.
 - **Repos/modules in scope:** TODO.
 - **Branches:** main/default branch TODO; POC branch TODO. Work out what is merged and what exists only on the POC branch.
-- **Optional:** if `docs/observability/03-signal-catalogue.md` exists (from the separate analysis brief), use it as an input. Don't redo that work.
+- **Signal catalogue:** if `docs/observability/03-signal-catalogue.md` exists (from the separate analysis brief) and has been reviewed, use it and skip Phase 4. Otherwise build it in Phase 4.
 - **Dynatrace dashboards/DQL:** these live outside the code. TODO: export them into `docs/input/dashboards/`, or list what exists.
 - **Feature template:** TODO: if the team or the story agent uses a specific Feature template or format (e.g. a Jira/Rally Feature, SAFe fields, JSON), put it in `docs/input/` and follow it. Otherwise use the structure in this brief.
 
@@ -90,7 +91,24 @@ Build a matrix of **concept × flow**. Each cell gets one of: Done / Partial / N
 
 Output: `docs/observability/feature/02-gap-analysis.md`
 
-### Phase 4: Define the feature
+### Phase 4: Define the concrete signals
+The guidance names concepts; the story agent needs exact signals. For every concept, and every place in the code where it applies (from Phase 3), define the signal.
+
+- **Gap check:** apply RED (rate, errors, duration) to every stage, USE (utilisation, saturation, errors) to every resource (thread pools, connection pools, queues, JVM memory, disk), and a business funnel (count per stage, per product and outcome). Add anything missing, marked **Added** with a reason.
+- **Signal type:** metric for counts, rates, durations, and levels; trace span for one transaction's path and its DB/Kafka/HTTP calls; log for event detail (carrying trace ID, TLC ID, file ID); alert for conditions that need a human. Questions about a single transaction are never answered with metrics.
+- **Automatic first:** prefer Micrometer binders and Spring Boot metrics (e.g. `spring.data.repository.invocations`, `hikaricp.*`, `executor.*`, Kafka consumer metrics), the OTel agent's automatic spans, and what Dynatrace OneAgent already provides. Write custom code only where business meaning is needed.
+- **Naming:** propose a convention for custom metric names and tags, and apply it.
+- **Exclusions:** list what you decided not to capture and why, including the guidance's "don't capture" items.
+- **Incident test:** walk through the COD missed-DDL incident (deployment → DB errors on insert → transactions not persisted). Show which signals and alerts would detect it, and how quickly. If the catalogue wouldn't catch it, fix the catalogue. Repeat for 2–3 realistic failures found in the code (e.g. Kafka consumer stalls, a file stuck in one status, Clear Now sends no 1210).
+- **Prioritise:** P1 = detects outages or data loss, or answers daily operational questions (BizOps checks); P2 = speeds up diagnosis; P3 = nice to have. Effort: S = config or automatic, M = custom code in one place, L = cross-cutting or needs other teams.
+
+Catalogue columns: ID · Concept (guidance ref) · Origin (From guidance / Added + reason) · Flow and stage · Signal type · Name · Instrument (counter / gauge / timer / histogram / span / span attribute / log field) · Unit · Tags (values; estimated series count) · Where measured (`file:line`) · Automatic or custom · Exists today (Working / Implemented-not-verified / Partial / Broken / No) · Question it answers · Alert (condition; threshold TODO) · Priority · Effort · Risks / notes
+
+Output: `docs/observability/feature/03-signal-catalogue.md` plus `03-signal-catalogue.csv`, and `docs/observability/feature/04-exclusions-and-scenarios.md`
+
+**Checkpoint: stop here.** Summarise the result (signals per priority and flow, the top 10 P1 signals, broken items to fix, open questions) and wait for review before writing the feature.
+
+### Phase 5: Define the feature
 Write the feature using the structure below. If the gap is too large for one feature in a PI (TODO: team capacity), propose a split: an MVP feature first, then follow-on features. State the reasoning.
 
 Output: `docs/observability/feature/feature-<short-name>.md`
@@ -106,7 +124,7 @@ Output: `docs/observability/feature/feature-<short-name>.md`
    - What it delivers and why.
    - Guidance reference (section/page).
    - Current state and gap, with `file:line` evidence.
-   - Concrete signals involved (names, type, tags with bounded values), where known.
+   - Signals it delivers: catalogue IDs, with name, type, tags, and priority.
    - Flows affected.
    - Dependencies on other teams.
    - Suggested order.
@@ -134,9 +152,11 @@ Output: `docs/observability/feature/feature-<short-name>.md`
    - Write vertical slices: one stage or concern including instrumentation, tests, dashboard tile, and alert where relevant. No "add all metrics" stories.
    - Don't create stories for items marked Working; do create stories for items marked Broken, Partial, or Implemented-not-verified.
    - Put fixes to existing metrics before new instrumentation.
-   - Every story references capability IDs, guidance sections, and `file:line` locations from this feature.
+   - Every story references capability IDs, signal IDs, guidance sections, and `file:line` locations from this feature.
+   - Each story implements specific signals from the catalogue. Don't invent new signals; raise them as open questions instead.
    - Use full product names and the naming convention defined here.
-15. **Traceability matrix:** guidance concept → capability → current state → gap.
+15. **Traceability matrix:** guidance concept → signal IDs → capability → current state → gap.
+16. **Signal catalogue:** include every P1 and P2 signal in full (as an appendix), so the story agent has exact names, tags, and code locations. P3 signals can be listed by name only.
 
 ## Rules
 - **Evidence:** every claim about the code cites `file:line`; every concept cites the guidance section/page.
