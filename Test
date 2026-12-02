@@ -1,4 +1,25 @@
-On ModelHub, we use AI in two ways: how we build, and what we build.
-The first is AIDLC, our AI-driven development lifecycle. It helps the team analyse, build, review and document work efficiently.
-The second is a set of AI agents built into the product. The data for payment standards like ISO 8583, ISO 20022 and Nexo is spread across PDFs, Excel sheets, Word documents, XSD schemas and GitHub repositories, each with its own format and structure. Before ModelHub, users had to go through all of these sources, work out which parts were relevant, match them up and enter everything by hand. That took [X] hours per release and made it easy to miss or misread something. Our agents now go through every one of these sources and pull out the relevant fields, rules and mappings. They match them up across sources, turn them into structured data and seed it into the ModelHub database for the team to review.
-Next, we plan to bring AI into business workflows such as maker-checker and version comparison.
+Here are drafts for all four questions. They're written to paste straight into the form.
+
+**1. Why are you interested in joining the WLN Core Committee?**
+
+Over 15 years in engineering, I have seen how much a woman's career growth depends on access: to stretch work, to sponsors, and to the rooms where decisions are made. As a people leader, I build teams where capability decides who owns problems and grows, not proximity to a few key people. I want to bring that same thinking to WLN at a broader scale. Having joined Mastercard in July, I also see the Core Committee as a way to contribute to the culture here early, build connections across functions, and help create programs that give women in technology concrete opportunities to grow and be seen.
+
+**2. Do you have any prior experience supporting or leading similar initiatives?**
+
+Yes. I have built and led distributed engineering teams from scratch, which meant hiring, onboarding and developing engineers from fresh graduates to senior leads. I consistently invest in mentoring early-career engineers, with a focus on building independence and analytical confidence so they can own problems end to end. At Mastercard, I am involved in hiring across levels, from entry-level to manager roles, using structured assessment so every candidate gets a fair evaluation. [Add any women-focused initiative from a previous company here, such as a women's network, mentoring circle or campus program.]
+
+**3. Have you participated in WLN activities previously?**
+
+Yes. I took part in the Catalyst mentorship session for college students, where I shared guidance with students starting careers in technology. [Add one specific detail, such as a topic you covered or a question that stood out.] It reminded me how much one direct conversation with someone a few steps ahead can shape early career choices, and it is part of why I want a more active role in WLN.
+
+**4. What skills or experience would you bring to the WLN Core Committee?**
+
+Here's answer 4 rewritten around your mentoring perspective:
+
+**What skills or experience would you bring to the WLN Core Committee?**
+
+Fifteen years in the technology industry have shown me how important it is to mentor women early and give them the tools to navigate the workplace with confidence. That means helping women prioritize their own growth, keep upskilling, present themselves and their ideas clearly, build allyship, and work well with people at every level and across functions. It also means being honest that soft skills alone are not enough. In technology, technical depth and people skills need to grow together, along with practical abilities like handling a difficult conversation or advocating for your own work.
+
+I bring the experience to help women see both sides of that picture: the core strengths they should build on, and the specific areas where focused effort will help them excel. Having developed engineers from fresh graduates to senior leads, I can give that guidance in a direct, practical way that people can act on.
+
+If it's too long for the form, cut the last sentence first. The answer still holds up without it.
