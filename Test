@@ -1,30 +1,45 @@
-Here are drafts for all four questions. They're written to paste straight into the form.
+Here's the shorter version, built on your Tanuj section, with Manohar's written the same way:
 
-**1. Why are you interested in joining the WLN Core Committee?**
+---
 
-Over 15 years in engineering, I have seen how much a woman's career growth depends on access: to stretch work, to sponsors, and to the rooms where decisions are made. As a people leader, I build teams where capability decides who owns problems and grows, not proximity to a few key people. I want to bring that same thinking to WLN at a broader scale. Having joined Mastercard in July, I also see the Core Committee as a way to contribute to the culture here early, build connections across functions, and help create programs that give women in technology concrete opportunities to grow and be seen.
+Hi Kuldeep,
 
-**2. Do you have any prior experience supporting or leading similar initiatives?**
+I took the two screening interviews for the QE Tech Lead role today. My recommendation is to move forward with Tanuj and not with Manohar.
 
-Yes. I have built and led distributed engineering teams from scratch, which meant hiring, onboarding and developing engineers from fresh graduates to senior leads. I consistently invest in mentoring early-career engineers, with a focus on building independence and analytical confidence so they can own problems end to end. At Mastercard, I am involved in hiring across levels, from entry-level to manager roles, using structured assessment so every candidate gets a fair evaluation. [Add any women-focused initiative from a previous company here, such as a women's network, mentoring circle or campus program.]
+**Tanuj**
+Tanuj has 13 years in quality engineering and has worked as a QA lead for the last 5 to 6 years. He currently leads a team of 10 QAs. He showed a good understanding of the product he works on, a contact centre dashboard with live agent status widgets, and described the data flow end to end, from Kafka events through to the widgets.
 
-**3. Have you participated in WLN activities previously?**
+He also showed a good understanding of the technical stack. He explained why the team chose Playwright after a POC against Selenium, Cypress and WebdriverIO, how he reduced flakiness in the drag and drop widget tests, and how he uses waitForResponse and expect.poll for live data. He traced other flaky tests to shared test data and unstable locators, and fixed them by getting the developers to add data-testid attributes to the UI elements.
 
-Yes. I took part in the Catalyst mentorship session for college students, where I shared guidance with students starting careers in technology. [Add one specific detail, such as a topic you covered or a question that stood out.] It reminded me how much one direct conversation with someone a few steps ahead can shape early career choices, and it is part of why I want a more active role in WLN.
+He was open in accepting that his team had missed a production issue, and explained how he would trace where it leaked. He also walked through the review process he runs with all QAs, product and the technical manager, where every test strategy is reviewed together. Every Jira needs a regression impact analysis before development starts.
 
-**4. What skills or experience would you bring to the WLN Core Committee?**
+Right now he works more like a tech lead focused on getting the work done in an individual contributor way, and he holds a lot of the knowledge himself. With some guidance, he can grow into a lead who thinks end to end about the team as well as the work.
 
-Here's answer 4 rewritten around your mentoring perspective:
+**Manohar**
+Manohar has 13 years in automation testing and has led teams for 3 to 4 years. He currently leads 5 QAs across two Scrum teams, testing an AI assistant for contact centre agents. He showed good process and tooling knowledge. Every automated test is linked to a Jira test case, his team built a tool on the Jira API to track what is not yet automated, and each QA owns specific areas with rotating backups.
 
-**What skills or experience would you bring to the WLN Core Committee?**
+However, he did not show a clear understanding of the product he tests. He was unsure how the assistant generates its answers and said that part is handled by another team. His tests check that an answer is relevant to the question, with no expected answer to compare against, and he was comfortable leaving that gap as it is.
 
-Fifteen years in the technology industry have shown me how important it is to mentor women early and give them the tools to navigate the workplace with confidence. That means helping women prioritize their own growth, keep upskilling, present themselves and their ideas clearly, build allyship, and work well with people at every level and across functions. It also means being honest that soft skills alone are not enough. In technology, technical depth and people skills need to grow together, along with practical abilities like handling a difficult conversation or advocating for your own work.
+Ownership was the bigger concern. When a defect reached production, he called it a POC and a communication gap with the developers, even though his team controls what goes to production. I asked twice what QA had missed, and he did not answer that part. Throughout the conversation, he placed issues with other teams.
 
-I bring the experience to help women see both sides of that picture: the core strengths they should build on, and the specific areas where focused effort will help them excel. Having developed engineers from fresh graduates to senior leads, I can give that guidance in a direct, practical way that people can act on.
+For a lead role, ownership matters more to me than tooling, so I would go with Tanuj.
 
-If it's too long for the form, cut the last sentence first. The answer still holds up without it.
+Thanks,
+Neha
 
-. Do you have any prior experience supporting or leading similar initiatives?
-Yes. At my previous organization, I was part of the women in technology group for the fraud and AML space and was a consistent voice in its leadership sessions. I also mentored college graduates who were about to start their job search, guiding them on how to approach it, which skills to build, and how to present themselves to employers. Alongside this, I have built distributed engineering teams from scratch and invested in developing early-career engineers into independent, confident problem solvers.
-3. Have you participated in WLN activities previously?
-Yes. I participated in Catalyst, where college students were assigned to us for mentoring. I walked my mentees through the skills they would need to land an engineering role and built a structured learning plan for them. They would start with data structures and algorithms and a backend language such as Java or .NET, then move on to system design, design patterns and SOLID principles. I also helped them understand what hiring teams look for in engineers, across both technical and soft skills, which areas they needed to work on, and how to find the right support. The experience showed me how much structured guidance early on can shape a career, and it is part of why I want a more active role in WLN.
+---
+Here's your Manohar section cleaned up. I fixed a few dictation slips and merged the points about ownership that repeated:
+
+---
+
+**Manohar**
+Manohar has 13 years in automation testing and has led teams for 3 to 4 years. He currently leads 5 QAs across 2 Scrum teams, testing an AI assistant for contact centre agents. He showed sufficient process and tooling knowledge. Every automated test is linked to a Jira test case, his team built a tool on the Jira API to track what is not yet automated, and each QA owns specific areas with rotating backups.
+
+However, he did not show a clear understanding of the product he tests, or of the impact when his tests do not meet expectations. He was unsure how the assistant generates its answers and said that part is handled by another team.
+
+In many of his answers, accountability sat with other teams, whether it was a defect that leaked to production or the product he currently tests. He did not seem to see ownership as his own, and that is not enough for a lead role. He also did not seem to apply himself in answering the questions, whether or not he had the answers, and came across as complacent in his current role.
+
+Ownership matters more to me than tooling for this role, so I would go with Tanuj.
+
+Thanks,
+Neha
